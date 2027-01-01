@@ -1,0 +1,23 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      # Also checks out this repository as the tap hurshhazari/tap.
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          stable: true
+      - run: brew trust hurshhazari/tap
+      - run: brew style hurshhazari/tap
+      - run: brew audit --strict --online --formula hurshhazari/tap/pawmenade
+      - run: brew install --build-from-source hurshhazari/tap/pawmenade
+      - run: brew test hurshhazari/tap/pawmenade
