@@ -19,5 +19,5 @@ jobs:
       - run: brew trust hurshhazari/tap
       - run: brew style hurshhazari/tap
       - run: brew audit --strict --online --formula hurshhazari/tap/pawmenade
-      - run: brew install --build-from-source hurshhazari/tap/pawmenade
+      - run: brew install hurshhazari/tap/pawmenade
       - run: brew test hurshhazari/tap/pawmenade
